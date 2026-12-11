@@ -5,8 +5,8 @@ description: Context-driven multi-harness Role Skills engine for Google Antigrav
 status: stable
 tags: [overview, roles, multi-harness, gof, eip, rulebook]
 generated:
-  by: crew/0.1.0
-  at: "2026-12-11T02:05:00Z"
+  by: crew/0.2.0
+  at: "2026-12-11T13:55:00Z"
 stale_after: "2027-06-11T00:00:00Z"
 ---
 
@@ -17,8 +17,9 @@ stale_after: "2027-06-11T00:00:00Z"
 ## Core Capabilities
 
 - **Dynamic Context Routing:** Inspects prompt intent, touched file globs, repository stack markers (`@ryanhelms/ui`, `@ryanhelms/tokens`, `DESIGN.md`, `tsconfig.json`, `vendor.json`, `docs/`), and rulebook subscriptions to assemble a sequential/parallel `RoleRoutingSlip`.
-- **Centralized Rulebook Compilation:** Merges repository-local `.rules/` overrides, `plugin-site-rulebook-hub`, `plugin-rulebook-hub`, and plugin-native browser-strict TypeScript + GoF/EIP + Atomic Design rules with deterministic precedence.
-- **Guarded Claude Opus `designer` Delegation:** Routes every visual/UI design task through an isolated `claude -p --model opus` subprocess so Antigravity, Codex, and non-Opus Claude sessions share uniform access to Mobbin MCP, `frontend-design`, Hallmark v2.0.0, and `@ryanhelms/tokens` + `@ryanhelms/ui`.
+- **Centralized Rulebook Compilation:** Queries `rulebook-engine@0.1` via Harness SPI (`fail-open` minimal fallback when zero providers exist) and merges repository-local `.rules/` overrides and plugin-native browser-strict TypeScript + GoF/EIP + Atomic Design rules with deterministic precedence.
+- **Guarded Claude Opus `designer` Delegation:** Discovers Claude readiness via `harness-discovery@1`, scrubs egress/ingress payloads through `dlp-sanitizer@0.1` (`fail-closed` on external stage error), and invokes `agent-invocation@0.1` (falling back cleanly to `claude -p --model opus` when zero providers exist) so Antigravity, Codex, and non-Opus Claude sessions share uniform access to Mobbin MCP, `frontend-design`, Hallmark v2.0.0, and `@ryanhelms/tokens` + `@ryanhelms/ui`.
+- **Session Context Provider (`context-provider@1`):** Exposes token-budgeted, secret-scrubbed workspace and role-routing context via `scripts/spi-provider.mts` (`collect`, `spi.ping`).
 - **Automatic Prompt Hooks:** Ships lightweight fail-open hooks for Claude Code (`hooks/hooks.json` `UserPromptSubmit`) and Google Antigravity (root `hooks.json` `PreInvocation`, debounced on `invocationNum === 0`) to inject active routing slips automatically at turn start.
 - **Browser-Native Strict TypeScript Core:** `lib/core/*.mts` uses `erasableSyntaxOnly` strict TypeScript with zero `node:*` imports, powering both the Node `>=22.18` MCP/CLI runtime and the interactive Atomic Design workbench on `crew.helms.ai`.
 

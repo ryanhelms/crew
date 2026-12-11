@@ -11,6 +11,7 @@ const MANIFEST_PATHS = [
   '.claude-plugin/plugin.json',
   '.codex-plugin/plugin.json',
   '.antigravity-plugin/plugin.json',
+  'capabilities.json',
   'package.json',
   'site/package.json',
   'site/plugin.site.json',
@@ -42,7 +43,7 @@ function walkRepoFiles(dir: string, out: string[] = []): string[] {
 }
 
 describe('Crew manifests, vendor boundary, skills, and repository hygiene', () => {
-  it('keeps SemVer version strictly identical across all 6 manifests', () => {
+  it('keeps SemVer version strictly identical across all 7 manifests', () => {
     const versions = new Set<string>();
     for (const rel of MANIFEST_PATHS) {
       const json = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, rel), 'utf8')) as { version?: string };
@@ -65,7 +66,7 @@ describe('Crew manifests, vendor boundary, skills, and repository hygiene', () =
     for (const forbidden of ['bin', 'site', 'test', 'docs', '.rules', '.githooks']) {
       assert.ok(!vendor.output.includes(forbidden), `vendor.json must not include ${forbidden}`);
     }
-    for (const required of ['hooks.json', 'hooks', '.mcp.json', 'mcp_config.json', 'lib', 'scripts', 'skills']) {
+    for (const required of ['hooks.json', 'hooks', 'capabilities.json', '.mcp.json', 'mcp_config.json', 'lib', 'scripts', 'skills']) {
       assert.ok(vendor.output.includes(required), `vendor.json must include ${required}`);
     }
   });
@@ -100,5 +101,29 @@ describe('Crew manifests, vendor boundary, skills, and repository hygiene', () =
       }
     }
     assert.deepEqual(leaks, [], `Hygiene findings:\n${leaks.join('\n')}`);
+  });
+
+  it('contains zero direct reads of private rulebook config files in lib/ and scripts/', () => {
+    const codeDirs = [path.join(REPO_ROOT, 'lib'), path.join(REPO_ROOT, 'scripts')];
+    const dotConfigRulebook = ['.config', 'rulebook'].join('/');
+    const rulesConfigJson = ['.rules', 'config.json'].join('/');
+    const forbiddenPatterns: readonly { readonly label: string; readonly regex: RegExp }[] = [
+      { label: dotConfigRulebook, regex: new RegExp(`${dotConfigRulebook.replace('.', '\\.')}|['"]rulebook['"],\\s*['"]config\\.json['"]`) },
+      { label: 'RULEBOOK_HOME', regex: /RULEBOOK_HOME/ },
+      { label: rulesConfigJson, regex: new RegExp(`['"]\\.rules['"],\\s*['"]config\\.json['"]|${rulesConfigJson.replace(/\./g, '\\.')}`) },
+    ];
+    const violations: string[] = [];
+    for (const dir of codeDirs) {
+      for (const filePath of walkRepoFiles(dir)) {
+        const rel = path.relative(REPO_ROOT, filePath);
+        const content = fs.readFileSync(filePath, 'utf8');
+        for (const pat of forbiddenPatterns) {
+          if (pat.regex.test(content)) {
+            violations.push(`${rel}: matched forbidden pattern ${pat.label}`);
+          }
+        }
+      }
+    }
+    assert.deepEqual(violations, [], `Rulebook coupling violations:\n${violations.join('\n')}`);
   });
 });

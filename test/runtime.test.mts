@@ -170,8 +170,9 @@ describe('Crew Node runtime (opus-bridge, prompt hooks, hub-loader, MCP)', () =>
     }
   });
 
-  it('loads local .rules/ overrides from a target workspace', () => {
+  it('loads local .rules/ overrides from a target workspace when zero rulebook-engine providers exist', async () => {
     const tmpRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'crew-rules-test-'));
+    const tmpSpi = fs.mkdtempSync(path.join(os.tmpdir(), 'crew-spi-empty-'));
     try {
       fs.mkdirSync(path.join(tmpRepo, '.rules'), { recursive: true });
       fs.writeFileSync(
@@ -179,11 +180,13 @@ describe('Crew Node runtime (opus-bridge, prompt hooks, hub-loader, MCP)', () =>
         `---\ndescription: "Custom strict TS rule"\nmode: always\npriority: 8\n---\n\n# Custom TS Rule\n\n- Keep exports immutable.\n`,
         'utf8',
       );
-      const loaded = loadWorkspaceAndHubRules(tmpRepo, {});
+      const loaded = await loadWorkspaceAndHubRules(tmpRepo, { HARNESS_SPI_HOME: tmpSpi });
+      assert.equal(loaded.rulebookProvider, null);
       assert.equal(loaded.repoLocalRuleCount, 1);
       assert.ok(loaded.rules.some((r) => r.source === 'repo-local' && r.title === 'Custom TS Rule'));
     } finally {
       fs.rmSync(tmpRepo, { recursive: true, force: true });
+      fs.rmSync(tmpSpi, { recursive: true, force: true });
     }
   });
 

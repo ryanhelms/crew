@@ -5,21 +5,21 @@ description: How Crew loads, scores, deduplicates, and resolves overrides across
 status: stable
 tags: [rulebook, hubs, precedence, compilation, overrides]
 generated:
-  by: crew/0.1.0
-  at: "2026-12-11T02:05:00Z"
+  by: crew/0.2.0
+  at: "2026-12-11T13:55:00Z"
 stale_after: "2027-06-11T00:00:00Z"
 ---
 
 # Rulebook Hub Compilation
 
-Crew compiles a conflict-free `CompiledRolePolicy` for every role invocation using `PolicyAggregator` (`lib/core/rules-compiler.mts`) fed by `loadWorkspaceAndHubRules` (`lib/runtime/hub-loader.mts`).
+Crew compiles a conflict-free `CompiledRolePolicy` for every role invocation using `PolicyAggregator` (`lib/core/rules-compiler.mts`) fed by `loadWorkspaceAndHubRules` (`lib/runtime/hub-loader.mts`), which consumes `rulebook-engine@0.1` (`status`, `effective-rules`) via Harness SPI (`lib/runtime/spi-port.mts`) without reading private rulebook config files.
 
 ## Precedence Hierarchy (Highest Wins)
 
 1. **`repo-local` (weight `400`)** — Target repository `.rules/*.md`, including explicit `overrides: "hub/<hub>/<relPath>"` directives.
-2. **`plugin-site-rulebook-hub` (weight `300`)** — Materialized `.rules/hub/plugin-site-rulebook-hub/` or local hub checkout (`docs-code-parity.md`, `pre-commit-docs-sync.md`, `@ryanhelms/docs` additions, `helms-console-ui.md`, `react-vite-plugin-site.md`, `okf-documentation.md`).
-3. **`plugin-rulebook-hub` (weight `200`)** — Baseline plugin and website rules (`base`, `git-workflow`, `plugin-core`, `plugin-website`, `plugin-full`).
-4. **`crew-core` (weight `100`)** — Plugin-native engineering rules (`strict-typescript-browser.md`, `architecture-gof-eip.md`, `atomic-design-ui.md`, `designer-opus-delegation.md`) plus offline-resilient hub snapshots when executing in cached marketplace paths without local hub checkouts.
+2. **`plugin-site-rulebook-hub` (weight `300`)** — Governed hub rules returned by `rulebook-engine@0.1` or materialized `.rules/hub/plugin-site-rulebook-hub/`.
+3. **`plugin-rulebook-hub` (weight `200`)** — Baseline plugin and website rules returned by `rulebook-engine@0.1` or materialized `.rules/hub/plugin-rulebook-hub/`.
+4. **`crew-core` (weight `100`)** — Plugin-native engineering rules (`strict-typescript-browser.md`, `architecture-gof-eip.md`, `atomic-design-ui.md`, `designer-opus-delegation.md`) plus minimal fail-open baseline (`fail-open-baseline.md`) when zero `rulebook-engine@0.1` providers are installed.
 
 ## Glob & Stack Activation
 

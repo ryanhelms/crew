@@ -5,14 +5,14 @@ description: Guarded Claude Opus subprocess contract powering crew-designer acro
 status: stable
 tags: [designer, opus, mobbin, hallmark, frontend-design, helms-ui, guardrails]
 generated:
-  by: crew/0.1.0
-  at: "2026-12-11T02:05:00Z"
+  by: crew/0.2.0
+  at: "2026-12-11T13:55:00Z"
 stale_after: "2027-06-11T00:00:00Z"
 ---
 
 # Claude Opus Designer Delegation
 
-`crew-designer` **always delegates** visual, layout, and design-system work to an isolated Claude Code Opus session via `lib/runtime/opus-bridge.mts` (`crew_delegate_designer`). This guarantees uniform frontier visual reasoning and access to Claude-configured `mobbin` MCP (`https://api.mobbin.com/mcp`), `frontend-design`, and `hallmark` regardless of whether the caller runs in Antigravity, Codex, or Claude Code.
+`crew-designer` **always delegates** visual, layout, and design-system work to Claude Code Opus via `lib/runtime/opus-bridge.mts` (`crew_delegate_designer`). Environment detection consumes `harness-discovery@1`, execution consumes `agent-invocation@0.1` (with clean `claude -p --model opus` CLI fallback when zero providers exist), and egress/ingress payloads pass through `dlp-sanitizer@0.1` (`fail-closed` on external stage error). This guarantees uniform frontier visual reasoning and access to Claude-configured `mobbin` MCP (`https://api.mobbin.com/mcp`), `frontend-design`, and `hallmark` regardless of whether the caller runs in Antigravity, Codex, or Claude Code.
 
 ## Exact Subprocess Guardrails
 

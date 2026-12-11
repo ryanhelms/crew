@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 (2026-12-11)
+
+- Adopted Harness SPI v0.2 (`capabilities.json` + zero-dependency `lib/runtime/spi-port.mts` & `lib/core/spi-contracts.mts`).
+- Decoupled rulebook governance (`lib/runtime/hub-loader.mts`, `lib/runtime/repo-probe.mts`, `lib/core/rules-catalog.mts`) via `rulebook-engine@0.1` (`status` + `effective-rules`), removing all direct reads of private rulebook config files and stale hardcoded hub snapshots while keeping a minimal fail-open fallback when zero providers exist.
+- Decoupled Claude detection and Opus designer invocation (`lib/runtime/opus-bridge.mts`) via `harness-discovery@1` and `agent-invocation@0.1` with clean CLI fallbacks when zero providers exist.
+- Routed secret scanning and redaction (`lib/core/pipeline.mts`, `lib/runtime/opus-bridge.mts`, `lib/runtime/mcp-server.mts`) through the fail-closed `dlp-sanitizer@0.1` pipeline (`scan-payload` / `redact-payload`) with built-in regex fallback when zero providers exist.
+- Registered Crew as a `context-provider@1` SPI provider (`scripts/spi-provider.mts`, `lib/runtime/spi-provider.mts`) implementing token-budgeted `collect` and `spi.ping` (passing `context-provider@1` TCK `6/6`), plus `crew spi register|unregister` CLI subcommands.
+
 ## 0.1.0 (2026-12-11)
 
 - Initial release of `crew` multi-harness Role Skills plugin for Google Antigravity, Claude Code, and OpenAI Codex.

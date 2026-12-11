@@ -2,4 +2,9 @@
 
 ## 2026-12-11
 
-- Initialized Crew (`v0.1.0`) canonical OKF 0.2 documentation bundle, GoF/EIP browser-native strict TypeScript routing architecture, rulebook-hub compiler, prompt hooks (`UserPromptSubmit` for Claude Code and `PreInvocation` for Antigravity), 8 role skills, 6 `crew_*` MCP tools, and Atomic Design Cloudflare workbench.
+- Released Crew `v0.2.0` with Harness SPI v0.2 decoupling (`capabilities.json`, `lib/core/spi-contracts.mts`, `lib/runtime/spi-port.mts`, `lib/runtime/spi-provider.mts`, `scripts/spi-provider.mts`):
+  - Replaced direct private rulebook config reads and hardcoded hub rule snapshots with a zero-dep `rulebook-engine@0.1` consumer (`fail-open` minimal fallback).
+  - Replaced duplicate Claude binary/home probing and direct CLI spawning in `opus-bridge.mts` with `harness-discovery@1` and `agent-invocation@0.1` SPI consumers (with clean CLI fallback).
+  - Routed secret scanning and redaction through `dlp-sanitizer@0.1` (`fail-closed` on external stage errors, built-in regex fallback when zero providers exist).
+  - Registered `crew` as a `context-provider@1` provider (`collect`, `spi.ping`) passing the `6/6` TCK and updated OKF 0.2 concept docs and `site/plugin.site.json`.
+- Initialized Crew (`v0.1.0`) canonical OKF 0.2 documentation bundle, GoF/EIP browser-native strict TypeScript routing architecture, rulebook-hub compiler, prompt hooks (`UserPromptSubmit` for Claude Code and `PreInvocation` for Antigravity), 8 role skills, 6 `crew_*` MCP tools, and Atomic Design Cloudflare site.

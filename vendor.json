@@ -10,6 +10,7 @@
     "mcp_config.json",
     "hooks.json",
     "hooks",
+    "capabilities.json",
     "lib",
     "scripts",
     "skills",
