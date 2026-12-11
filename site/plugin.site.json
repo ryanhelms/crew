@@ -1,0 +1,100 @@
+{
+  "name": "crew",
+  "displayName": "Crew",
+  "version": "0.1.0",
+  "headline": "Context-driven Role Skills across every agent harness",
+  "summary": "Zero-dependency multi-harness plugin for Antigravity, Claude Code, and Codex with GoF/EIP context routing, centralized rulebook-hub compilation, prompt hooks, and guarded Claude Opus designer delegation.",
+  "marketplace": "ryanhelms/marketplace",
+  "marketplaceAlias": "ryanhelms",
+  "repository": "https://github.com/ryanhelms/crew",
+  "license": "MIT",
+  "customDomain": "crew.helms.ai",
+  "harnesses": [
+    {
+      "id": "claude",
+      "label": "Claude Code",
+      "command": "/plugin install crew --marketplace ryanhelms/marketplace",
+      "note": "Restart Claude Code after install to activate UserPromptSubmit hook and MCP server."
+    },
+    {
+      "id": "codex",
+      "label": "OpenAI Codex",
+      "command": "codex plugin marketplace add https://github.com/ryanhelms/marketplace",
+      "note": "Enable crew@ryanhelms in /plugins."
+    },
+    {
+      "id": "antigravity",
+      "label": "Google Antigravity",
+      "command": "cp -R plugins/crew ~/.gemini/config/plugins/crew",
+      "note": "Ships native Antigravity plugin, MCP, and PreInvocation hook manifests."
+    }
+  ],
+  "capabilities": [
+    {
+      "kind": "skill",
+      "name": "crew-route",
+      "summary": "Master context-driven router composing sequential and parallel RoleRoutingSlips from workspace signals and prompt intent."
+    },
+    {
+      "kind": "skill",
+      "name": "crew-planner",
+      "summary": "Feature and refactoring planner bound to plugin-site-rulebook-hub, GoF/EIP, strict TypeScript, and OKF 0.2 docs parity."
+    },
+    {
+      "kind": "skill",
+      "name": "crew-coder",
+      "summary": "Implementation continuation honoring active plan mementos, browser-native strict TS, Atomic Design, tests, and pre-commit hooks."
+    },
+    {
+      "kind": "skill",
+      "name": "crew-architect",
+      "summary": "Enforces GoF patterns, Enterprise Integration Patterns, Atomic Design layering, ADRs, and strict core/runtime boundaries."
+    },
+    {
+      "kind": "skill",
+      "name": "crew-designer",
+      "summary": "Always delegates UI design to a guarded Claude Opus session combining Mobbin MCP, frontend-design, Hallmark, and @ryanhelms/ui."
+    },
+    {
+      "kind": "skill",
+      "name": "crew-reviewer",
+      "summary": "Audits diffs against active ExecutionPlans, strict TS invariants, GoF/EIP boundaries, and regression test coverage."
+    },
+    {
+      "kind": "skill",
+      "name": "crew-security-auditor",
+      "summary": "Audits secret/personal-path hygiene, SHA-256 pinning, vendor.json exclusions, and subprocess/MCP input safety."
+    },
+    {
+      "kind": "skill",
+      "name": "crew-docs-steward",
+      "summary": "Maintains OKF 0.2 docs, dated docs/log.md entries, lockstep site/plugin.site.json metadata, and rulebook sync."
+    },
+    {
+      "kind": "mcp",
+      "name": "crew",
+      "summary": "Zero-dependency JSON-RPC 2.0 stdio MCP server exposing 6 crew_* tools for routing, rule compilation, Opus design delegation, and handoff audits."
+    }
+  ],
+  "quickstart": [
+    {
+      "title": "Inspect workspace signals, discovered rulebook hubs, and Claude Opus designer readiness",
+      "command": "node scripts/crew.mts status --repo ."
+    },
+    {
+      "title": "Route a task dynamically into a sequential/parallel RoleRoutingSlip",
+      "command": "node scripts/crew.mts route \"Design an Atomic Design dashboard widget and wire strict TypeScript tests\" --repo ."
+    },
+    {
+      "title": "Compile conflict-free hub and role rules for a target role",
+      "command": "node scripts/crew.mts compile architect --repo ."
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-11",
+      "summary": "Initial release of Crew with browser-native strict TypeScript GoF/EIP routing core, 8 role skills, 6 MCP tools, Claude/Antigravity prompt hooks, guarded Claude Opus designer delegation, OKF 0.2 docs, and Atomic Design Cloudflare site."
+    }
+  ]
+}
