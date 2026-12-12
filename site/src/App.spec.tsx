@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
+import type { GuideExtension } from './templates/GuideSite';
 import { resolveVersionMeta } from '../scripts/resolve-version.mjs';
 
 const TEST_META = {
@@ -25,13 +26,34 @@ describe('Plugin site template', () => {
     expect(screen.getAllByText('abc1234').length).toBeGreaterThanOrEqual(2);
   });
 
-  it('exposes the Documentation link in the header and renders the OKF /docs browser', () => {
+  it('opens the OKF docs browser from the default Crew workbench', () => {
     render(<App meta={TEST_META} />);
-    const docsLinks = screen.getAllByRole('link', { name: 'Documentation' });
-    expect(docsLinks.length).toBeGreaterThanOrEqual(1);
-    fireEvent.click(docsLinks[0]!);
+    expect(screen.getByLabelText(/task prompt/i)).toBeInTheDocument();
+    const header = within(screen.getByRole('banner'));
+    fireEvent.click(header.getByRole('link', { name: 'Documentation' }));
     expect(window.location.pathname).toBe('/docs');
     expect(screen.getByRole('heading', { level: 1, name: /documentation/i })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/task prompt/i)).not.toBeInTheDocument();
+  });
+
+  it('routes between a supplied guide and Crew docs without mounting the workbench', () => {
+    const extension: GuideExtension = {
+      navigation: [{ label: 'Routing', href: '/routing' }],
+      entries: [],
+      renderPage: (path) => <h1>{path === '/routing' ? 'Role routing' : 'Guide home'}</h1>,
+    };
+    render(<App meta={TEST_META} extension={extension} />);
+    expect(screen.getByRole('heading', { name: 'Guide home' })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/task prompt/i)).not.toBeInTheDocument();
+
+    const header = within(screen.getByRole('banner'));
+    fireEvent.click(header.getByRole('link', { name: 'Documentation' }));
+    expect(screen.getByRole('heading', { level: 1, name: /documentation/i })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Guide home' })).not.toBeInTheDocument();
+
+    fireEvent.click(header.getByRole('link', { name: 'Routing' }));
+    expect(window.location.pathname).toBe('/routing');
+    expect(screen.getByRole('heading', { name: 'Role routing' })).toBeInTheDocument();
   });
 
   it('switches harness install commands when selecting another tab', () => {

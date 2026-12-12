@@ -6,8 +6,8 @@ status: stable
 tags: [overview, roles, multi-harness, gof, eip, rulebook]
 generated:
   by: crew/0.2.0
-  at: "2026-12-11T13:55:00Z"
-stale_after: "2027-06-11T00:00:00Z"
+  at: "2026-12-12T16:21:45Z"
+stale_after: "2027-06-12T16:21:45Z"
 ---
 
 # Crew Overview
@@ -22,6 +22,26 @@ stale_after: "2027-06-11T00:00:00Z"
 - **Session Context Provider (`context-provider@1`):** Exposes token-budgeted, secret-scrubbed workspace and role-routing context via `scripts/spi-provider.mts` (`collect`, `spi.ping`).
 - **Automatic Prompt Hooks:** Ships lightweight fail-open hooks for Claude Code (`hooks/hooks.json` `UserPromptSubmit`) and Google Antigravity (root `hooks.json` `PreInvocation`, debounced on `invocationNum === 0`) to inject active routing slips automatically at turn start.
 - **Browser-Native Strict TypeScript Core:** `lib/core/*.mts` uses `erasableSyntaxOnly` strict TypeScript with zero `node:*` imports, powering both the Node `>=22.18` MCP/CLI runtime and the interactive Atomic Design workbench on `crew.helms.ai`.
+
+## Crew website and workbench
+
+The [Crew homepage](https://crew.helms.ai/) includes the interactive routing workbench. Choose a preset or edit the task prompt, then select a role to inspect its compiled policy. Passing a guide extension to `App` enables custom pages alongside the docs. The workbench remains the default.
+
+The site uses `@ryanhelms/tokens` and `@ryanhelms/ui` for shared Helms styles and components, and `@ryanhelms/docs` for the [documentation browser](https://crew.helms.ai/docs). It serves Space Grotesk, Geist and Geist Mono locally with their SIL Open Font Licenses. The workbench uses the same theme, keyboard focus and reduced-motion settings as the rest of the site.
+
+### Preview dependency updates
+
+From the repository root, use GitHub Packages read access to check for newer `@ryanhelms/*` packages.
+
+```sh
+npm --prefix site run sync:deps -- --dry-run
+```
+
+In `site/deploy.config.json`, `orgDeps.dirs` limits the preview to `site/package.json`. The dry run leaves the manifest and lockfile unchanged. When applying updates, the synchronizer resolves every eligible package before writing the manifest. If a lookup fails or returns an invalid version, check GitHub Packages read access and retry.
+
+The `sync-ryanhelms-deps` workflow checks `site/` on package notifications, daily at 07:00 UTC and on manual runs. Regenerating the workflow preserves `orgDeps.dirs` and `orgDeps.commitMode` from `site/deploy.config.json`.
+
+With `orgDeps.commitMode` set to `direct`, the workflow pushes updates to `main` only if installation, type checking, tests and the build all pass and GitHub issues an App token. If verification fails or the token is unavailable, the workflow opens or updates a pull request for review.
 
 ## Related Documentation
 

@@ -1,5 +1,11 @@
 # Documentation Log
 
+## 2026-12-12
+
+- Updated the [Crew Overview](getting-started/overview.md) to cover the shared Helms design, locally served fonts and licenses, and optional guide pages. The interactive workbench remains the default.
+- Documented the dependency sync dry run, how lookup failures prevent manifest writes, and the verification and GitHub App token requirements for direct updates.
+- Aligned the local dependency preview with the workflow. Both check only `site/`. Regenerating the workflow preserves that scope and `direct` mode.
+
 ## 2026-12-11
 
 - Released Crew `v0.2.0` with Harness SPI v0.2 decoupling (`capabilities.json`, `lib/core/spi-contracts.mts`, `lib/runtime/spi-port.mts`, `lib/runtime/spi-provider.mts`, `scripts/spi-provider.mts`):
