@@ -2,6 +2,7 @@
 
 ## 2026-12-12
 
+- Updated [site dependency sync](getting-started/overview.md) and its workflow generator to request a repository-scoped token from Helms AI Site Sync.
 - Version 0.2.2 updates [package setup](getting-started/overview.md) to use the `@helms-ai` scope on GitHub Packages. Other dependencies continue to install from npm. Website provisioning now uses `Helms-AI/plugin-deploy-vault`.
 - [Version 0.2.1](getting-started/overview.md) — Updated the plugin and website repository links to Helms-AI/crew after the transfer.
 - Updated the [website configuration](getting-started/overview.md) to point to `Helms-AI/crew` after the GitHub transfer.
