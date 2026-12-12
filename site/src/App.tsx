@@ -1,10 +1,10 @@
+import type { ReactElement } from 'react';
 import docsBundle from 'virtual:plugin-docs';
 import type { DocsVirtualModule } from '@ryanhelms/docs';
-import rawConfig from '../plugin.site.json';
+import siteConfig from '../plugin.site.json';
 import { CrewSitePage } from './components/pages/CrewSitePage';
+import { GuideSite, type GuideExtension } from './templates/GuideSite';
 import type { PluginSiteConfig, PluginVersionMeta } from './types';
-
-const siteConfig = rawConfig as PluginSiteConfig;
 
 const FALLBACK_META: PluginVersionMeta = {
   name: siteConfig.name,
@@ -20,11 +20,21 @@ export interface AppProps {
   config?: PluginSiteConfig;
   meta?: PluginVersionMeta;
   docs?: DocsVirtualModule;
+  extension?: GuideExtension;
 }
 
-export function App({ config = siteConfig, meta, docs = docsBundle }: AppProps = {}) {
+export function App({
+  config = siteConfig,
+  meta,
+  docs = docsBundle,
+  extension,
+}: AppProps = {}): ReactElement {
   const versionMeta: PluginVersionMeta =
     meta ?? (typeof __PLUGIN_META__ !== 'undefined' ? __PLUGIN_META__ : FALLBACK_META);
+
+  if (extension) {
+    return <GuideSite config={config} meta={versionMeta} docs={docs} extension={extension} />;
+  }
 
   return <CrewSitePage config={config} meta={versionMeta} docs={docs} />;
 }
