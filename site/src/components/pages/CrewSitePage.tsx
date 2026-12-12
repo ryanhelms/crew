@@ -4,7 +4,7 @@ import {
   DocsSearchModal,
   useDocsRouter,
   type DocsVirtualModule,
-} from '@ryanhelms/docs';
+} from '@helms-ai/docs';
 import { CrewWorkbenchFacade, type WorkbenchState } from '../../state/crewWorkbenchFacade';
 import type { PluginSiteConfig, PluginVersionMeta } from '../../types';
 import { CrewWorkbench } from '../organisms/CrewWorkbench';

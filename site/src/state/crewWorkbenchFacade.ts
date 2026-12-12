@@ -36,7 +36,7 @@ const HELMS_PLUGIN_WORKSPACE: WorkspaceSnapshot = {
   hasPreCommitHook: true,
   subscribedHubs: ['plugin-site-rulebook-hub'],
   touchedPaths: ['lib/core/router.mts', 'site/src/components/organisms/CrewWorkbench.tsx', 'docs/roles/role-catalog.md'],
-  dependencies: ['@ryanhelms/docs', '@ryanhelms/tokens', '@ryanhelms/ui', 'react', 'typescript', 'vite'],
+  dependencies: ['@helms-ai/docs', '@helms-ai/tokens', '@helms-ai/ui', 'react', 'typescript', 'vite'],
 };
 
 const GREENFIELD_APP_WORKSPACE: WorkspaceSnapshot = {

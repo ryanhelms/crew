@@ -1,4 +1,4 @@
-import { Chip, CodeBlock } from '@ryanhelms/ui';
+import { Chip, CodeBlock } from '@helms-ai/ui';
 import type { RoleId } from '../../../../lib/core/types.mts';
 import { WORKBENCH_PRESETS, type WorkbenchState } from '../../state/crewWorkbenchFacade';
 import { RoutingStepCard } from '../molecules/RoutingStepCard';

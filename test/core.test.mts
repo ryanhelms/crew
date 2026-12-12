@@ -23,7 +23,7 @@ const HELMS_WS: WorkspaceSnapshot = {
   hasPreCommitHook: true,
   subscribedHubs: ['plugin-site-rulebook-hub'],
   touchedPaths: ['lib/core/router.mts', 'site/src/App.tsx'],
-  dependencies: ['@ryanhelms/tokens', '@ryanhelms/ui', '@ryanhelms/docs'],
+  dependencies: ['@helms-ai/tokens', '@helms-ai/ui', '@helms-ai/docs'],
 };
 
 describe('Crew browser-native core (lib/core/*.mts)', () => {

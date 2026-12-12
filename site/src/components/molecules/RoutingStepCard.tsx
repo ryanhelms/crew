@@ -1,4 +1,4 @@
-import { Badge } from '@ryanhelms/ui';
+import { Badge } from '@helms-ai/ui';
 import type { RoutingSlipStep } from '../../../../lib/core/types.mts';
 import { RoleBackendBadge } from '../atoms/RoleBackendBadge';
 

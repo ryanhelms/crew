@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (2026-12-12)
+
+- Recognize the Helms AI design packages in workspace prompts while keeping existing personal-scope installations working.
+
 ## 0.2.1 (2026-12-12)
 
 - Updated the plugin and website repository links to Helms-AI/crew after the transfer.

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { PluginSiteTemplate, SectionBand } from '@ryanhelms/ui';
+import { PluginSiteTemplate, SectionBand } from '@helms-ai/ui';
 import type { PluginSiteConfig, PluginVersionMeta } from '../../types';
 
 export interface CrewSiteTemplateProps {
@@ -15,7 +15,7 @@ export interface CrewSiteTemplateProps {
   readonly searchModalSlot?: ReactNode;
 }
 
-/** Atomic Design — Template: Composes @ryanhelms/ui PluginSiteTemplate with the live Crew Workbench. */
+/** Atomic Design — Template: Composes @helms-ai/ui PluginSiteTemplate with the live Crew Workbench. */
 export function CrewSiteTemplate({
   config,
   meta,

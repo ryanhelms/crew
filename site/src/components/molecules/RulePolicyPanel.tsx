@@ -1,4 +1,4 @@
-import { Badge } from '@ryanhelms/ui';
+import { Badge } from '@helms-ai/ui';
 import type { CompiledRolePolicy, DesignConflictResolution } from '../../../../lib/core/types.mts';
 
 export interface RulePolicyPanelProps {

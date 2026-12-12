@@ -6,8 +6,8 @@ status: stable
 tags: [roles, skills, planner, coder, architect, designer, reviewer, security, docs]
 generated:
   by: crew/0.1.0
-  at: "2026-12-11T02:05:00Z"
-stale_after: "2027-06-11T00:00:00Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # Crew Role Catalog
@@ -18,7 +18,7 @@ Crew ships **8 multi-harness skills** (`skills/*/SKILL.md`) surfaced automatical
 | :--- | :--- | :--- | :--- |
 | Router | `crew-route` | Native + MCP | Classifies context signals and builds sequential/parallel `RoleRoutingSlip` trees. |
 | Stage 1 (parallel) | `crew-architect` | Native | Enforces GoF, EIP, Atomic Design layering, ADRs, and strict `lib/core` vs `lib/runtime` boundaries. |
-| Stage 1 (parallel) | `crew-designer` | **Claude Opus Delegate** | Always invokes `crew_delegate_designer` (`claude -p --model opus`) combining Mobbin MCP, `frontend-design`, Hallmark v2.0.0, and `@ryanhelms/tokens` + `@ryanhelms/ui`. |
+| Stage 1 (parallel) | `crew-designer` | **Claude Opus Delegate** | Always invokes `crew_delegate_designer` (`claude -p --model opus`) combining Mobbin MCP, `frontend-design`, Hallmark v2.0.0, and `@helms-ai/tokens` + `@helms-ai/ui`. |
 | Stage 2 | `crew-planner` | Native | Synthesizes hub rules, architecture blueprints, and design specs into phased `ExecutionPlan` deliverables. |
 | Stage 3 | `crew-coder` | Native | Implements approved plans using browser-native strict TS, GoF/EIP discipline, regression tests, and same-commit docs parity. |
 | Stage 4 (parallel) | `crew-reviewer` | Native | Audits diffs against plans, strict TS invariants, GoF/EIP coupling, and test assertions. |

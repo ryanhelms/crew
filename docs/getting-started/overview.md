@@ -6,8 +6,8 @@ status: stable
 tags: [overview, roles, multi-harness, gof, eip, rulebook]
 generated:
   by: crew/0.2.0
-  at: "2026-12-12T18:52:58Z"
-stale_after: "2027-06-12T18:52:58Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # Crew Overview
@@ -16,24 +16,24 @@ stale_after: "2027-06-12T18:52:58Z"
 
 ## Core Capabilities
 
-- **Dynamic Context Routing:** Inspects prompt intent, touched file globs, repository stack markers (`@ryanhelms/ui`, `@ryanhelms/tokens`, `DESIGN.md`, `tsconfig.json`, `vendor.json`, `docs/`), and rulebook subscriptions to assemble a sequential/parallel `RoleRoutingSlip`.
+- **Dynamic Context Routing:** Inspects prompt intent, touched file globs, repository stack markers (`@helms-ai/ui`, `@helms-ai/tokens`, `DESIGN.md`, `tsconfig.json`, `vendor.json`, `docs/`), and rulebook subscriptions to assemble a sequential/parallel `RoleRoutingSlip`.
 - **Centralized Rulebook Compilation:** Queries `rulebook-engine@0.1` via Harness SPI (`fail-open` minimal fallback when zero providers exist) and merges repository-local `.rules/` overrides and plugin-native browser-strict TypeScript + GoF/EIP + Atomic Design rules with deterministic precedence.
-- **Guarded Claude Opus `designer` Delegation:** Discovers Claude readiness via `harness-discovery@1`, scrubs egress/ingress payloads through `dlp-sanitizer@0.1` (`fail-closed` on external stage error), and invokes `agent-invocation@0.1` (falling back cleanly to `claude -p --model opus` when zero providers exist) so Antigravity, Codex, and non-Opus Claude sessions share uniform access to Mobbin MCP, `frontend-design`, Hallmark v2.0.0, and `@ryanhelms/tokens` + `@ryanhelms/ui`.
+- **Guarded Claude Opus `designer` Delegation:** Discovers Claude readiness via `harness-discovery@1`, scrubs egress/ingress payloads through `dlp-sanitizer@0.1` (`fail-closed` on external stage error), and invokes `agent-invocation@0.1` (falling back cleanly to `claude -p --model opus` when zero providers exist) so Antigravity, Codex, and non-Opus Claude sessions share uniform access to Mobbin MCP, `frontend-design`, Hallmark v2.0.0, and `@helms-ai/tokens` + `@helms-ai/ui`.
 - **Session Context Provider (`context-provider@1`):** Exposes token-budgeted, secret-scrubbed workspace and role-routing context via `scripts/spi-provider.mts` (`collect`, `spi.ping`).
 - **Automatic Prompt Hooks:** Ships lightweight fail-open hooks for Claude Code (`hooks/hooks.json` `UserPromptSubmit`) and Google Antigravity (root `hooks.json` `PreInvocation`, debounced on `invocationNum === 0`) to inject active routing slips automatically at turn start.
 - **Browser-Native Strict TypeScript Core:** `lib/core/*.mts` uses `erasableSyntaxOnly` strict TypeScript with zero `node:*` imports, powering both the Node `>=22.18` MCP/CLI runtime and the interactive Atomic Design workbench on `crew.helms.ai`.
 
 ## Crew website and workbench
 
-Use [Helms-AI/crew](https://github.com/Helms-AI/crew) as the repository in both `site/plugin.site.json` and `site/deploy.config.json`. The shared packages still use the `@ryanhelms` scope.
+Use [Helms-AI/crew](https://github.com/Helms-AI/crew) as the repository in both `site/plugin.site.json` and `site/deploy.config.json`. The shared packages use the `@helms-ai` scope.
 
 The [Crew homepage](https://crew.helms.ai/) includes the interactive routing workbench. Choose a preset or edit the task prompt, then select a role to inspect its compiled policy. Passing a guide extension to `App` enables custom pages alongside the docs. The workbench remains the default.
 
-The site uses `@ryanhelms/tokens` and `@ryanhelms/ui` for shared Helms styles and components, and `@ryanhelms/docs` for the [documentation browser](https://crew.helms.ai/docs). It serves Space Grotesk, Geist and Geist Mono locally with their SIL Open Font Licenses. The workbench uses the same theme, keyboard focus and reduced-motion settings as the rest of the site.
+The site uses `@helms-ai/tokens` and `@helms-ai/ui` for shared Helms styles and components, and `@helms-ai/docs` for the [documentation browser](https://crew.helms.ai/docs). It serves Space Grotesk, Geist and Geist Mono locally with their SIL Open Font Licenses. The workbench uses the same theme, keyboard focus and reduced-motion settings as the rest of the site.
 
 ### Preview dependency updates
 
-From the repository root, use GitHub Packages read access to check for newer `@ryanhelms/*` packages.
+From the repository root, use GitHub Packages read access to check for newer `@helms-ai/*` packages.
 
 ```sh
 npm --prefix site run sync:deps -- --dry-run

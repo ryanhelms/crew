@@ -46,9 +46,9 @@ const REPO_ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 
 const SAMPLE_DESIGNER_OUTPUT = {
   mode: 'helms-console',
-  summary: 'Token-backed Atomic Design dashboard reusing @ryanhelms/ui.',
+  summary: 'Token-backed Atomic Design dashboard reusing @helms-ai/ui.',
   mobbinReferences: ['Linear issue panel'],
-  designSystemNotes: ['Uses @ryanhelms/tokens'],
+  designSystemNotes: ['Uses @helms-ai/tokens'],
   tokensAndTheme: ['var(--bg-200)', 'var(--accent)'],
   atomicComponentTree: {
     atoms: ['Badge'],
