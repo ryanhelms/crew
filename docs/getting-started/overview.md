@@ -6,8 +6,8 @@ status: stable
 tags: [overview, roles, multi-harness, gof, eip, rulebook]
 generated:
   by: crew/0.2.0
-  at: "2026-12-12T16:21:45Z"
-stale_after: "2027-06-12T16:21:45Z"
+  at: "2026-12-12T18:52:58Z"
+stale_after: "2027-06-12T18:52:58Z"
 ---
 
 # Crew Overview
@@ -24,6 +24,8 @@ stale_after: "2027-06-12T16:21:45Z"
 - **Browser-Native Strict TypeScript Core:** `lib/core/*.mts` uses `erasableSyntaxOnly` strict TypeScript with zero `node:*` imports, powering both the Node `>=22.18` MCP/CLI runtime and the interactive Atomic Design workbench on `crew.helms.ai`.
 
 ## Crew website and workbench
+
+Use [Helms-AI/crew](https://github.com/Helms-AI/crew) as the repository in both `site/plugin.site.json` and `site/deploy.config.json`. The shared packages still use the `@ryanhelms` scope.
 
 The [Crew homepage](https://crew.helms.ai/) includes the interactive routing workbench. Choose a preset or edit the task prompt, then select a role to inspect its compiled policy. Passing a guide extension to `App` enables custom pages alongside the docs. The workbench remains the default.
 

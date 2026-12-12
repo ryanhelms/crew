@@ -6,7 +6,7 @@
   "summary": "Zero-dependency multi-harness plugin for Antigravity, Claude Code, and Codex with GoF/EIP context routing, Harness SPI v0.2 decoupling (rulebook-engine@0.1, harness-discovery@1, agent-invocation@0.1, dlp-sanitizer@0.1, context-provider@1), prompt hooks, and guarded Claude Opus designer delegation.",
   "marketplace": "ryanhelms/marketplace",
   "marketplaceAlias": "ryanhelms",
-  "repository": "https://github.com/ryanhelms/crew",
+  "repository": "https://github.com/Helms-AI/crew",
   "license": "MIT",
   "customDomain": "crew.helms.ai",
   "harnesses": [

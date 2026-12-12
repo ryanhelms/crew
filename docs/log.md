@@ -2,6 +2,7 @@
 
 ## 2026-12-12
 
+- Updated the [website configuration](getting-started/overview.md) to point to `Helms-AI/crew` after the GitHub transfer.
 - Updated the [Crew Overview](getting-started/overview.md) to cover the shared Helms design, locally served fonts and licenses, and optional guide pages. The interactive workbench remains the default.
 - Documented the dependency sync dry run, how lookup failures prevent manifest writes, and the verification and GitHub App token requirements for direct updates.
 - Aligned the local dependency preview with the workflow. Both check only `site/`. Regenerating the workflow preserves that scope and `direct` mode.
