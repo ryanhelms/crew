@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-12)
+
+- Updated the plugin and website repository links to Helms-AI/crew after the transfer.
+
 ## 0.2.0 (2026-12-11)
 
 - Adopted Harness SPI v0.2 (`capabilities.json` + zero-dependency `lib/runtime/spi-port.mts` & `lib/core/spi-contracts.mts`).
