@@ -1,5 +1,5 @@
 /* Crew interactive Atomic Design workbench styles.
- * Consumes @ryanhelms/tokens custom properties exclusively — zero hardcoded colors or font families.
+ * Consumes @helms-ai/tokens custom properties exclusively — zero hardcoded colors or font families.
  */
 
 .crew-workbench {

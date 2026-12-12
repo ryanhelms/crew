@@ -6,8 +6,8 @@ status: stable
 tags: [rulebook, hubs, precedence, compilation, overrides]
 generated:
   by: crew/0.2.0
-  at: "2026-12-11T13:55:00Z"
-stale_after: "2027-06-11T00:00:00Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # Rulebook Hub Compilation
@@ -24,7 +24,7 @@ Crew compiles a conflict-free `CompiledRolePolicy` for every role invocation usi
 ## Glob & Stack Activation
 
 - `mode: always` rules activate unconditionally for matching roles.
-- `mode: glob` rules activate when `touchedPaths` match a rule's glob patterns (evaluated by a pure browser-native `matchGlob` matcher) **or** when repository stack markers indicate the stack (`tsconfig.json`, `site/`, `vendor.json`, `docs/`, `@ryanhelms/ui`).
+- `mode: glob` rules activate when `touchedPaths` match a rule's glob patterns (evaluated by a pure browser-native `matchGlob` matcher) **or** when repository stack markers indicate the stack (`tsconfig.json`, `site/`, `vendor.json`, `docs/`, `@helms-ai/ui`).
 - `mode: on-demand` rules activate when explicitly bound to the requested role.
 
 ## Related Documentation

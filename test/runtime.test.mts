@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
+import { probeWorkspace } from '../lib/runtime/repo-probe.mts';
 import { CrewFacade } from '../lib/core/facade.mts';
 import { createEmptyWorkspaceSnapshot } from '../lib/core/types.mts';
 import {
@@ -19,9 +20,9 @@ import {
 
 const SAMPLE_DESIGNER_OUTPUT = {
   mode: 'helms-console',
-  summary: 'Token-backed Atomic Design dashboard panel reusing @ryanhelms/ui primitives.',
+  summary: 'Token-backed Atomic Design dashboard panel reusing @helms-ai/ui primitives.',
   mobbinReferences: ['Linear issue inspector split layout'],
-  designSystemNotes: ['Uses @ryanhelms/tokens dark-first surface hierarchy'],
+  designSystemNotes: ['Uses @helms-ai/tokens dark-first surface hierarchy'],
   tokensAndTheme: ['var(--bg-200)', 'var(--line-200)', 'var(--accent)', 'var(--focus-ring)'],
   atomicComponentTree: {
     atoms: ['RoleBackendBadge'],
@@ -35,6 +36,23 @@ const SAMPLE_DESIGNER_OUTPUT = {
   implementationGuidance: ['Keep atoms pure and stateless'],
   caveats: [],
 };
+
+describe('Helms package detection', () => {
+  for (const scope of ['@helms-ai', '@ryanhelms']) {
+    it(`keeps the installed ${scope} packages in the design brief`, () => {
+      const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crew-design-'));
+      try {
+        const dependencies = Object.fromEntries(['tokens', 'ui', 'docs'].map(name => [`${scope}/${name}`, '*']));
+        fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify({ dependencies }));
+        const workspace = probeWorkspace(root, { includeGitStatus: false });
+        const result = new CrewFacade().resolveDesignConflict('Review the UI', workspace);
+        assert.equal(result.lockedSystem, `${scope}/tokens + ${scope}/ui + ${scope}/docs`);
+      } finally {
+        fs.rmSync(root, { recursive: true, force: true });
+      }
+    });
+  }
+});
 
 describe('Crew Node runtime (opus-bridge, prompt hooks, hub-loader, MCP)', () => {
   it('delegates designer to claude -p --model opus without --bare and validates JSON schema output', async () => {

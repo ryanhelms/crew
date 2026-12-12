@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import docsBundle from 'virtual:plugin-docs';
-import type { DocsVirtualModule } from '@ryanhelms/docs';
+import type { DocsVirtualModule } from '@helms-ai/docs';
 import siteConfig from '../plugin.site.json';
 import { CrewSitePage } from './components/pages/CrewSitePage';
 import { GuideSite, type GuideExtension } from './templates/GuideSite';

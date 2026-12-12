@@ -1,13 +1,13 @@
 ---
 type: Specification
 title: Claude Opus Designer Delegation
-description: Guarded Claude Opus subprocess contract powering crew-designer across Antigravity, Claude Code, and OpenAI Codex with Mobbin MCP, frontend-design, Hallmark, and @ryanhelms/ui.
+description: Guarded Claude Opus subprocess contract powering crew-designer across Antigravity, Claude Code, and OpenAI Codex with Mobbin MCP, frontend-design, Hallmark, and @helms-ai/ui.
 status: stable
 tags: [designer, opus, mobbin, hallmark, frontend-design, helms-ui, guardrails]
 generated:
   by: crew/0.2.0
-  at: "2026-12-11T13:55:00Z"
-stale_after: "2027-06-11T00:00:00Z"
+  at: "2026-12-12T20:25:00Z"
+stale_after: "2027-06-12T20:25:00Z"
 ---
 
 # Claude Opus Designer Delegation
@@ -26,7 +26,7 @@ stale_after: "2027-06-11T00:00:00Z"
 
 `resolveDesignConflictStrategy` (`lib/core/designer-contract.mts`) selects between two explicit strategies:
 
-1. **`helms-system-first` (`mode: "helms-console"`):** Activated when `@ryanhelms/tokens`, `@ryanhelms/ui`, `@ryanhelms/docs`, `site/`, or `DESIGN.md` exists. Reuses `@ryanhelms/ui` Atomic primitives and dark-first `var(--*)` tokens while retaining Hallmark's accessibility/layout Floor (`overflow-x: clip`, `:focus-visible`, `prefers-reduced-motion`, `1240px` max container, zero `transition: all`, zero invented metrics) and explicitly waiving conflicting Hallmark rules (such as `atoms/Eyebrow`).
+1. **`helms-system-first` (`mode: "helms-console"`):** Activated when `@helms-ai/tokens`, `@helms-ai/ui`, `@helms-ai/docs`, `site/`, or `DESIGN.md` exists. Reuses `@helms-ai/ui` Atomic primitives and dark-first `var(--*)` tokens while retaining Hallmark's accessibility/layout Floor (`overflow-x: clip`, `:focus-visible`, `prefers-reduced-motion`, `1240px` max container, zero `transition: all`, zero invented metrics) and explicitly waiving conflicting Hallmark rules (such as `atoms/Eyebrow`).
 2. **`hallmark-bespoke-first` (`mode: "bespoke-hallmark" | "redesign" | "audit"`):** Activated on greenfield pages without a locked design system or explicit `/hallmark` requests. Runs the full Hallmark v2.0.0 workflow, `frontend-design` two-pass ideation, Mobbin pattern references, and `sloplint.mjs --render` sweep.
 
 ## Related Documentation
